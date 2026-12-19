@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { readApiResponse } from './api-response.js'
 
 export const API = '/api/seller'
 
@@ -7,9 +8,7 @@ export async function request(path, options = {}) {
   const headers = data === undefined ? undefined : { 'Content-Type': 'application/json' }
   if (method === 'POST') headers['Idempotency-Key'] = idempotencyKey ?? crypto.randomUUID()
   const response = await fetch(`${API}${path}`, { method, signal, headers, body: data === undefined ? undefined : JSON.stringify(data) })
-  const value = await response.json()
-  if (!response.ok) throw Object.assign(new Error(value.error || 'Could not complete this request.'), { status: response.status })
-  return value
+  return readApiResponse(response, 'Could not complete this request.')
 }
 
 export function usePost() {

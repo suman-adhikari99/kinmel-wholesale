@@ -259,5 +259,5 @@ export function createWholesaleServer({
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const port = Number(process.env.PORT ?? 4174);
   const { server } = createWholesaleServer();
-  server.listen(port, '127.0.0.1', () => console.log(`Wholesale API listening at http://127.0.0.1:${server.address().port}`));
+  server.listen(port, process.env.HOST || '127.0.0.1', () => console.log(`Wholesale API listening at http://127.0.0.1:${server.address().port}`));
 }

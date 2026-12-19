@@ -1,3 +1,5 @@
+import { readApiResponse } from './api-response.js';
+
 export const customerId = 'himalayan';
 export const maxDraftProducts = 250;
 export const maxDraftCases = 100_000;
@@ -22,14 +24,7 @@ export async function api(path, { method = 'GET', body, signal, headers } = {}) 
     headers: { ...(body ? { 'Content-Type': 'application/json' } : {}), ...headers },
     body: body ? JSON.stringify(body) : undefined
   });
-  const data = await response.json();
-  if (!response.ok) {
-    const error = new Error(data.error || 'The request could not be completed.');
-    error.status = response.status;
-    error.details = data.details;
-    throw error;
-  }
-  return data;
+  return readApiResponse(response, 'The request could not be completed.');
 }
 
 export const signature = lines => lines
