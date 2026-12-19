@@ -1,0 +1,30 @@
+{
+  "name": "kinmel-bazaar-wholesale",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"node server/index.mjs\" \"vite --host 127.0.0.1 --port 4173 --strictPort\"",
+    "build": "vite build",
+    "start": "APP_DIST=dist PORT=4173 node server/index.mjs",
+    "test": "node --test server/*.test.mjs",
+    "test:browser": "playwright test --config=qa/playwright.config.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.8",
+    "@fontsource-variable/manrope": "^5.2.8",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "web-push": "^4.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "concurrently": "^9.2.1",
+    "vite": "^8.0.0"
+  }
+}

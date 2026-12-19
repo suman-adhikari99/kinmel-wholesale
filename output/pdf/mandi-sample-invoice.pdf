@@ -1,0 +1,106 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [5 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 4677 >>
+stream
+BT /F2 15 Tf .12 .17 .20 rg 1 0 0 1 42 788 Tm (MANDI WHOLESALE) Tj ET
+BT /F1 10 Tf .36 .42 .44 rg 1 0 0 1 42 768 Tm (Mandi Wholesale Pty Ltd) Tj ET
+BT /F1 10 Tf .36 .42 .44 rg 1 0 0 1 42 752 Tm (ABN 00 000 000 000 \(specimen\)) Tj ET
+BT /F1 10 Tf .36 .42 .44 rg 1 0 0 1 42 736 Tm (Unit 4, 16 Muir Road, Chullora NSW 2190) Tj ET
+BT /F1 10 Tf .36 .42 .44 rg 1 0 0 1 42 720 Tm (accounts@mandi.example) Tj ET
+BT /F2 22 Tf .12 .17 .20 rg 1 0 0 1 338 783 Tm (Tax invoice) Tj ET
+BT /F2 13 Tf .75 .34 .26 rg 1 0 0 1 338 760 Tm (INV-0001) Tj ET
+.84 .86 .86 RG .6 w 42 701 m 553 701 l S
+BT /F2 9 Tf .36 .42 .44 rg 1 0 0 1 42 679 Tm (BILL TO) Tj ET
+BT /F2 11 Tf .12 .17 .20 rg 1 0 0 1 42 661 Tm (Himalayan Grocers) Tj ET
+BT /F1 10 Tf .36 .42 .44 rg 1 0 0 1 42 645 Tm (ABN 00 000 000 001) Tj ET
+BT /F1 10 Tf .36 .42 .44 rg 1 0 0 1 42 629 Tm (orders@himalayan.example) Tj ET
+.84 .86 .86 RG .6 w 42 54 m 553 54 l S
+BT /F1 8 Tf .36 .42 .44 rg 1 0 0 1 42 37 Tm (Prototype specimen. Business and tax identifiers are demonstration data.) Tj ET
+BT /F1 8 Tf .36 .42 .44 rg 1 0 0 1 499 37 Tm (1 of 1) Tj ET
+BT /F2 10 Tf .12 .17 .20 rg 1 0 0 1 338 679 Tm (Issued 28 Nov 2026) Tj ET
+BT /F1 10 Tf .12 .17 .20 rg 1 0 0 1 338 661 Tm (Payment due 12 Dec 2026  /  14 days) Tj ET
+BT /F1 10 Tf .36 .42 .44 rg 1 0 0 1 338 645 Tm (Order ORD-0001  /  AUD) Tj ET
+BT /F2 8 Tf .36 .42 .44 rg 1 0 0 1 42 606 Tm (PRODUCT / CASE) Tj ET
+BT /F2 8 Tf .36 .42 .44 rg 1 0 0 1 290 606 Tm (CASES) Tj ET
+BT /F2 8 Tf .36 .42 .44 rg 1 0 0 1 347 606 Tm (EX GST / CASE) Tj ET
+BT /F2 8 Tf .36 .42 .44 rg 1 0 0 1 434 606 Tm (GST) Tj ET
+BT /F2 8 Tf .36 .42 .44 rg 1 0 0 1 493 606 Tm (EX GST TOTAL) Tj ET
+.84 .86 .86 RG .6 w 42 597 m 553 597 l S
+BT /F2 10 Tf .12 .17 .20 rg 1 0 0 1 42 575 Tm (Tilda Pure Basmati Rice) Tj ET
+BT /F1 8 Tf .36 .42 .44 rg 1 0 0 1 42 563 Tm (TIL-BAS-5 / 4 x 5 kg) Tj ET
+BT /F1 10 Tf .12 .17 .20 rg 1 0 0 1 290 575 Tm (2) Tj ET
+BT /F1 10 Tf .12 .17 .20 rg 1 0 0 1 347 575 Tm ($72.50) Tj ET
+BT /F1 9 Tf .12 .17 .20 rg 1 0 0 1 434 575 Tm (GST-free) Tj ET
+BT /F1 10 Tf .12 .17 .20 rg 1 0 0 1 493 575 Tm ($145.00) Tj ET
+.84 .86 .86 RG .6 w 42 558 m 553 558 l S
+BT /F2 10 Tf .12 .17 .20 rg 1 0 0 1 42 545 Tm (Maggi Masala Instant Noodles) Tj ET
+BT /F1 8 Tf .36 .42 .44 rg 1 0 0 1 42 533 Tm (MAG-MAS-070 / 48 x 70 g) Tj ET
+BT /F1 10 Tf .12 .17 .20 rg 1 0 0 1 290 545 Tm (2) Tj ET
+BT /F1 10 Tf .12 .17 .20 rg 1 0 0 1 347 545 Tm ($35.59) Tj ET
+BT /F1 9 Tf .12 .17 .20 rg 1 0 0 1 434 545 Tm (GST-free) Tj ET
+BT /F1 10 Tf .12 .17 .20 rg 1 0 0 1 493 545 Tm ($71.18) Tj ET
+.84 .86 .86 RG .6 w 42 528 m 553 528 l S
+BT /F2 10 Tf .12 .17 .20 rg 1 0 0 1 42 515 Tm (Heera Masoor Dal) Tj ET
+BT /F1 8 Tf .36 .42 .44 rg 1 0 0 1 42 503 Tm (HEE-MAS-1 / 10 x 1 kg) Tj ET
+BT /F1 10 Tf .12 .17 .20 rg 1 0 0 1 290 515 Tm (6) Tj ET
+BT /F1 10 Tf .12 .17 .20 rg 1 0 0 1 347 515 Tm ($40.57) Tj ET
+BT /F1 9 Tf .12 .17 .20 rg 1 0 0 1 434 515 Tm (GST-free) Tj ET
+BT /F1 10 Tf .12 .17 .20 rg 1 0 0 1 493 515 Tm ($243.42) Tj ET
+.84 .86 .86 RG .6 w 42 498 m 553 498 l S
+BT /F2 10 Tf .12 .17 .20 rg 1 0 0 1 42 485 Tm (Frooti Mango Fruit Drink) Tj ET
+BT /F1 8 Tf .36 .42 .44 rg 1 0 0 1 42 473 Tm (FRO-MAN-250 / 24 x 250 mL) Tj ET
+BT /F1 10 Tf .12 .17 .20 rg 1 0 0 1 290 485 Tm (1) Tj ET
+BT /F1 10 Tf .12 .17 .20 rg 1 0 0 1 347 485 Tm ($27.50) Tj ET
+BT /F1 9 Tf .12 .17 .20 rg 1 0 0 1 434 485 Tm ($2.75) Tj ET
+BT /F1 10 Tf .12 .17 .20 rg 1 0 0 1 493 485 Tm ($27.50) Tj ET
+.84 .86 .86 RG .6 w 42 468 m 553 468 l S
+BT /F2 10 Tf .12 .17 .20 rg 1 0 0 1 42 455 Tm (TRS Toor Dal) Tj ET
+BT /F1 8 Tf .36 .42 .44 rg 1 0 0 1 42 443 Tm (TRS-TOO-2 / 6 x 2 kg) Tj ET
+BT /F1 10 Tf .12 .17 .20 rg 1 0 0 1 290 455 Tm (1) Tj ET
+BT /F1 10 Tf .12 .17 .20 rg 1 0 0 1 347 455 Tm ($55.90) Tj ET
+BT /F1 9 Tf .12 .17 .20 rg 1 0 0 1 434 455 Tm (GST-free) Tj ET
+BT /F1 10 Tf .12 .17 .20 rg 1 0 0 1 493 455 Tm ($55.90) Tj ET
+.84 .86 .86 RG .6 w 42 438 m 553 438 l S
+BT /F1 10 Tf .36 .42 .44 rg 1 0 0 1 335 408 Tm (Subtotal \(ex GST\)) Tj ET
+BT /F1 10 Tf .12 .17 .20 rg 1 0 0 1 493 408 Tm ($543.00) Tj ET
+BT /F1 10 Tf .36 .42 .44 rg 1 0 0 1 335 392 Tm (GST) Tj ET
+BT /F1 10 Tf .12 .17 .20 rg 1 0 0 1 493 392 Tm ($2.75) Tj ET
+BT /F2 10 Tf .12 .17 .20 rg 1 0 0 1 335 376 Tm (Invoice total \(inc GST\)) Tj ET
+BT /F2 10 Tf .12 .17 .20 rg 1 0 0 1 493 376 Tm ($545.75) Tj ET
+BT /F1 10 Tf .36 .42 .44 rg 1 0 0 1 335 360 Tm (Less payments) Tj ET
+BT /F1 10 Tf .12 .17 .20 rg 1 0 0 1 493 360 Tm ($120.00) Tj ET
+BT /F1 10 Tf .36 .42 .44 rg 1 0 0 1 335 344 Tm (Less credit notes) Tj ET
+BT /F1 10 Tf .12 .17 .20 rg 1 0 0 1 493 344 Tm ($0.00) Tj ET
+BT /F2 10 Tf .12 .17 .20 rg 1 0 0 1 335 328 Tm (Outstanding balance) Tj ET
+BT /F2 10 Tf .12 .17 .20 rg 1 0 0 1 493 328 Tm ($425.75) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000260 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+5125
+%%EOF

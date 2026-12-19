@@ -1,0 +1,11 @@
+{
+  "id": "/",
+  "name": "Kinmel Bazaar Wholesale",
+  "short_name": "Kinmel",
+  "start_url": "/#/seller/orders",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#12395e",
+  "background_color": "#f3f7fa",
+  "icons": [{ "src": "/kinmel-logo.jpg", "sizes": "633x633", "type": "image/jpeg" }]
+}
