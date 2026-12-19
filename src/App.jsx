@@ -54,6 +54,7 @@ export default function App() {
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   useOverlayFocus(menuOpen, menuRef, closeMenu);
   const isSeller = role === 'seller';
+  const orderHome = !isSeller && view === 'catalogue';
   const links = isSeller ? sellerLinks : buyerLinks;
   const home = `#/${role}/${links[0][0]}`;
   const accountName = isSeller ? sellerName : 'Himalayan Grocers';
@@ -83,11 +84,11 @@ export default function App() {
   }, [accountOpen]);
 
   useEffect(() => {
-    const mobile = window.matchMedia('(max-width: 860px)');
+    const mobile = window.matchMedia(orderHome ? '(max-width: 1060px)' : '(max-width: 860px)');
     const handleResize = () => { if (!mobile.matches) setMenuOpen(false); };
     mobile.addEventListener('change', handleResize);
     return () => mobile.removeEventListener('change', handleResize);
-  }, []);
+  }, [orderHome]);
 
   function navigate(next, nextRole = role) {
     location.hash = `/${nextRole}/${next}`;
@@ -100,7 +101,7 @@ export default function App() {
     navigate(isSeller ? 'catalogue' : 'overview', isSeller ? 'buyer' : 'seller');
   }
 
-  return <div className={`app-shell ${isSeller ? 'seller-shell' : 'buyer-shell'}`}>
+  return <div className={`app-shell ${isSeller ? 'seller-shell' : 'buyer-shell'}${orderHome ? ' order-home' : ''}`}>
     <a href="#workspace" className="skip-link" onClick={event => {
       event.preventDefault();
       document.getElementById('workspace')?.focus();
@@ -127,7 +128,9 @@ export default function App() {
       <header className="topbar">
         <button type="button" className="menu-button icon-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label="Open navigation"><Menu size={21} /></button>
         <Brand className="mobile-brand" href={home} />
-        {isSeller ? <div className="seller-toplabel"><Store size={17} /> <span>Seller workspace</span></div> : tools}
+        {orderHome ? <nav className="order-home-nav" aria-label="Buyer navigation">
+          {buyerLinks.map(([id, label]) => <a key={id} href={`#/buyer/${id}`} aria-current={id === view ? 'page' : undefined}>{label}</a>)}
+        </nav> : isSeller ? <div className="seller-toplabel"><Store size={17} /> <span>Seller workspace</span></div> : tools}
         <div className="topbar-right">
           <button type="button" className="account-button" onClick={() => setAccountOpen(!accountOpen)} aria-expanded={accountOpen}>
             <span className="avatar">{isSeller ? 'KB' : 'HG'}</span>

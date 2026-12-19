@@ -16,7 +16,7 @@ export function ProductPhoto({ image, seller = false }) {
   </div>;
 }
 
-export function Quantity({ value, max, onChange, name, sku, removable = false }) {
+export function Quantity({ value, max, onChange, name, sku, removable = false, orderEntry = false }) {
   const [editing, setEditing] = useState(null);
   const label = sku ? `${name} · ${sku}` : name;
   const limit = Math.min(max ?? maxDraftCases, maxDraftCases);
@@ -27,13 +27,13 @@ export function Quantity({ value, max, onChange, name, sku, removable = false })
     const quantity = Math.min(Number(text), limit);
     if (quantity !== value) onChange(quantity);
   }
-  return <div className="quantity">
-    {value > 0 && <>
-      <button className="step" type="button" onClick={() => onChange(value - 1)}
+  return <div className={`quantity${orderEntry ? ' order-quantity' : ''}`}>
+    {(value > 0 || orderEntry) && <>
+      <button className="step" type="button" disabled={value === 0} onClick={() => onChange(value - 1)}
         aria-label={`Remove one case of ${label}`}><Minus size={14} /></button>
       <input className="quantity-input" type="text" inputMode="numeric" maxLength={String(maxDraftCases).length}
         style={{ '--case-width': `${String(editing ?? value).length + 1}ch` }}
-        aria-label={`Cases of ${label}`} value={editing ?? value}
+        aria-label={`Cases of ${label}`} value={editing ?? value} disabled={orderEntry && limit === 0 && value === 0}
         onFocus={event => event.target.select()}
         onChange={event => setEditing(event.target.value)}
         onBlur={event => commit(event.target.value)}
@@ -46,7 +46,7 @@ export function Quantity({ value, max, onChange, name, sku, removable = false })
           }
         }} />
     </>}
-    {value === 0 && !removable ?
+    {value === 0 && !removable && !orderEntry ?
       <button className="add-product" type="button" disabled={blocked} onClick={() => onChange(1)} aria-label={`Add one case of ${label}`}><Plus size={19} strokeWidth={2} /></button>
       : <button className="step" type="button" disabled={blocked} onClick={() => onChange(value + 1)}
         aria-label={`Add one case of ${label}`}><Plus size={15} /></button>}
@@ -56,21 +56,36 @@ export function Quantity({ value, max, onChange, name, sku, removable = false })
 export function ProductCard({ product, value, onChange, list }) {
   const tier = [...(product.tiers || [])].reverse().find(level => value >= level.min);
   const futureTier = (product.tiers || []).find(level => value < level.min);
-  return <article className={`product-card ${list ? 'product-row' : ''}`}>
+  const price = <div>
+    <div className="product-price">{money(tier?.price ?? product.price)} <span>/ case</span></div>
+    <div className={`product-promo ${!product.stock ? 'text-danger' : ''}`}>
+      {!product.stock ? 'Out of stock' : product.stock < 8 ? `Only ${product.stock} cases left` :
+        futureTier ? `${money(futureTier.price)} at ${futureTier.min}+` : tier ? 'Volume price applied' : 'In stock'}
+    </div>
+  </div>;
+  const quantity = <Quantity name={product.name} sku={product.sku} max={product.stock} value={value} onChange={onChange} orderEntry={list} />;
+  if (list) return <article className="product-card product-row" data-selected={value > 0 || undefined}>
+    <div className="order-product">
+      <ProductPhoto image={product.image} />
+      <div className="order-product-name">
+        <h3>{product.name}</h3>
+        <p className="order-product-meta"><span>{product.brand}</span><span>{product.sku}</span></p>
+        <span className="order-pack-mobile">{product.pack}</span>
+      </div>
+    </div>
+    <div className="order-pack">{product.pack}</div>
+    <div className="order-price">{price}</div>
+    {quantity}
+  </article>;
+  return <article className="product-card">
     <ProductPhoto image={product.image} />
     <div className="product-card-body">
       <div className="product-brand">{product.brand}</div>
       <h3>{product.name}</h3>
       <div className="product-pack">{product.pack}<span className="pack-separator">·</span>{product.sku}</div>
       <div className="product-card-footer">
-        <div>
-          <div className="product-price">{money(tier?.price ?? product.price)} <span>/ case</span></div>
-          <div className={`product-promo ${!product.stock ? 'text-danger' : ''}`}>
-            {!product.stock ? 'Out of stock' : product.stock < 8 ? `Only ${product.stock} cases left` :
-              futureTier ? `${money(futureTier.price)} at ${futureTier.min}+` : tier ? 'Volume price applied' : 'In stock'}
-          </div>
-        </div>
-        <Quantity name={product.name} sku={product.sku} max={product.stock} value={value} onChange={onChange} />
+        {price}
+        {quantity}
       </div>
     </div>
   </article>;

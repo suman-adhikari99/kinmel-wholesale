@@ -65,6 +65,7 @@ test('a refreshed pickup status persists across orders and buyer pages', async (
   await expect(firstRecord.locator('.status-label')).toHaveText('Collected');
   const navigation = page.getByRole('navigation', { name: 'Buyer navigation' });
   await navigation.getByRole('link', { name: 'Catalogue' }).click();
+  await expect(page.getByRole('heading', { name: 'Wholesale order', exact: true })).toBeVisible();
   await navigation.getByRole('link', { name: 'Order history' }).click();
   await expect(firstRecord.locator('.status-label')).toHaveText('Collected');
 });

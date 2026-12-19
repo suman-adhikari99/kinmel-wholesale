@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, ClipboardPaste, Grid2X2, History, LayoutList, Search, ShoppingBag, X
+  ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, ClipboardPaste, Grid2X2, History, LayoutList, MapPin, Search, ShoppingBag, X
 } from 'lucide-react';
 import { api, maxDraftProducts, money, signature } from './buyer-api.js';
 import { Alert, Dialog, EmptyState, ProductCard, SearchBox, SortSelect } from './buyer-components.jsx';
@@ -38,35 +38,25 @@ function quoteSignature(quote) {
 function Catalogue({
   products, total, categories, categoryMatches, brands, brand, setBrand, inStock, setInStock, clearFilters,
   page, setPage, category, setCategory, search, sort, setSort, layout, setLayout, frequent, setFrequent,
-  quantities, setQuantity, loading, error, onRetry, onPaste, draftReady
+  quantities, setQuantity, loading, error, onRetry, onPaste, draftReady, searchBox
 }) {
   const formatCount = total.toLocaleString('en-AU');
   const pages = Math.ceil(total / limit);
   const filtered = Boolean(category || brand || inStock);
   const isBrowse = !search && !frequent && !filtered;
-  const Title = isBrowse ? 'h2' : 'h1';
   const availableBrands = brand && !brands.some(option => option.name === brand) ? [...brands, { name: brand, count: 0 }] : brands;
   const matchedCategories = new Set(categoryMatches.map(entry => entry.name));
   return <div className="catalogue">
-    {isBrowse && <section className="catalogue-hero" aria-label="Wholesale catalogue">
-      <div className="hero-copy">
-        <div className="hero-label"><span /> NEPALI &amp; INDIAN GROCERIES</div>
-        <h1>Stock up with ease.</h1>
-        <p>Shop pantry staples and familiar favourites at your trade prices.</p>
-        <button className="button hero-button" type="button" onClick={() => setFrequent(true)}><History size={16} strokeWidth={1.8} /> Shop frequent items</button>
-      </div>
-    </section>}
     <section className="products-section" aria-label="Product catalogue">
       {frequent && <button type="button" className="back-link" onClick={() => setFrequent(false)}><ArrowLeft size={16} /> Back to catalogue</button>}
       <div className="catalogue-heading">
-        <div><Title>{frequent ? 'Frequently purchased' : search ? 'Search results' : category || 'Catalogue'}</Title><p aria-live="polite">{loading && !total ? 'Loading products…' : `${formatCount} ${total === 1 ? 'product' : 'products'}${search ? ` matching “${search}”` : ' · Prices ex GST'}`}</p></div>
-        {!frequent && <div className="catalogue-tools">
-          <SortSelect value={sort} setValue={setSort} />
-          <div className="view-options" aria-label="Catalogue layout">
-            <button type="button" aria-label="Grid view" aria-pressed={layout === 'grid'} onClick={() => setLayout('grid')}><Grid2X2 size={17} /></button>
-            <button type="button" aria-label="List view" aria-pressed={layout === 'list'} onClick={() => setLayout('list')}><LayoutList size={18} /></button>
-          </div>
-        </div>}
+        <div><h1>{frequent ? 'Frequently purchased' : search ? 'Search results' : category || 'Wholesale order'}</h1>
+          <p aria-live="polite">{loading && !total ? 'Loading products…' : `${formatCount} ${total === 1 ? 'product' : 'products'}${search ? ` matching “${search}”` : ' · Prices ex GST'}`}</p></div>
+        {isBrowse && <span className="order-collection"><MapPin size={15} aria-hidden="true" /> Warehouse pickup</span>}
+      </div>
+      <div className="order-search-line">{searchBox}
+        {!frequent && <button className="button secondary small order-frequent" type="button" onClick={() => setFrequent(true)}><History size={16} aria-hidden="true" /> Frequent items</button>}
+        {!frequent && <button type="button" className="button secondary small paste-skus" disabled={!draftReady} onClick={onPaste}><ClipboardPaste size={16} aria-hidden="true" /> Paste SKUs</button>}
       </div>
       {!frequent && <>
         <div className="category-wrap"><div className="category-bar" aria-label="Filter by product category" tabIndex="0">
@@ -84,7 +74,13 @@ function Catalogue({
           </label>
           <label className="stock-filter"><input type="checkbox" checked={inStock} onChange={event => setInStock(event.target.checked)} /> In stock only</label>
           {filtered && <button type="button" className="button plain small clear-facets" aria-label="Clear filters" onClick={clearFilters}>Clear<span> filters</span></button>}
-          <button type="button" className="button secondary small paste-skus" disabled={!draftReady} onClick={onPaste}><ClipboardPaste size={16} /> Paste SKUs</button>
+          <div className="catalogue-tools">
+            <SortSelect value={sort} setValue={setSort} />
+            <div className="view-options" aria-label="Catalogue layout">
+              <button type="button" aria-label="List view" aria-pressed={layout === 'list'} onClick={() => setLayout('list')}><LayoutList size={18} /></button>
+              <button type="button" aria-label="Grid view" aria-pressed={layout === 'grid'} onClick={() => setLayout('grid')}><Grid2X2 size={17} /></button>
+            </div>
+          </div>
         </div>
       </>}
       {error ? <EmptyState icon={Search} title="Catalogue unavailable" text={error} action="Try again" onClick={onRetry} /> :
@@ -92,6 +88,7 @@ function Catalogue({
           text={frequent ? 'Products from past orders will appear here.' : 'Try a brand, SKU, alternative name or pack size.'}
           action={filtered ? 'Search all products' : undefined} onClick={clearFilters} /> :
           <div className={`product-grid ${layout === 'list' ? 'rows' : ''}`} aria-busy={loading}>
+            {layout === 'list' && <div className="order-column-head" aria-hidden="true"><span>Product</span><span>Case pack</span><span>Case price</span><span>Order cases</span></div>}
             {products.length ? products.map(product => <ProductCard list={layout === 'list'} key={product.id} product={product} value={quantities[product.id] || 0} onChange={qty => setQuantity(product.id, qty, product)} />) :
               Array.from({ length: 6 }, (_, index) => <div className="product-skeleton" aria-hidden="true" key={index} />)}
           </div>}
@@ -113,7 +110,7 @@ export default function Buyer({ view, routeSearch, navigate, setTools }) {
   const [brand, setBrand] = useState('');
   const [inStock, setInStock] = useState(false);
   const [sort, setSort] = useState('relevance');
-  const [layout, setLayout] = useState('grid');
+  const [layout, setLayout] = useState('list');
   const [frequent, setFrequent] = useState(false);
   const [page, setPage] = useState(1);
   const [catalogue, setCatalogue] = useState({ products: [], total: 0, categories: initialCategories });
@@ -136,6 +133,7 @@ export default function Buyer({ view, routeSearch, navigate, setTools }) {
   const [reference, setReference] = useState('');
   const [listName, setListName] = useState('');
   const inputRef = useRef(null);
+  const focusSearchOnCatalogue = useRef(false);
   const cartRef = useRef(null);
   const closeCart = useCallback(() => setCartOpen(false), []);
   const currentLines = useRef([]);
@@ -157,15 +155,24 @@ export default function Buyer({ view, routeSearch, navigate, setTools }) {
   const pending = !currentError && (!currentResults || loading);
   useOverlayFocus(cartModal, cartRef, closeCart);
 
+  const searchBox = <SearchBox inputRef={inputRef} search={search} setSearch={changeSearch} onCommit={commitSearch} onCategory={openCategory}
+    products={!pending && currentResults ? catalogue.suggestions || [] : []}
+    categories={!pending && currentResults ? catalogue.suggestedCategories || [] : []}
+    pending={pending && !currentError} onFocus={() => notice && setNotice('')} />;
+
   useEffect(() => {
-    setTools(<div className="buyer-tools">
-      <SearchBox inputRef={inputRef} search={search} setSearch={changeSearch} onCommit={commitSearch} onCategory={openCategory}
-        products={!pending && currentResults ? catalogue.suggestions || [] : []}
-        categories={!pending && currentResults ? catalogue.suggestedCategories || [] : []}
-        pending={pending && !currentError} onFocus={() => notice && setNotice('')} />
+    setTools(view === 'catalogue' ? null : <div className="buyer-tools">
+      {searchBox}
       <button type="button" className="mobile-cart icon-button" aria-label={`Open current order with ${count} cases`} onClick={() => setCartOpen(true)}><ShoppingBag size={21} /><span>{count}</span></button>
     </div>);
   }, [search, count, view, notice, catalogue, pending, query, currentError, currentResults]);
+
+  useEffect(() => {
+    if (view === 'catalogue' && focusSearchOnCatalogue.current) {
+      focusSearchOnCatalogue.current = false;
+      inputRef.current?.focus();
+    }
+  }, [view]);
 
   useEffect(() => {
     const shortcuts = event => {
@@ -313,7 +320,10 @@ export default function Buyer({ view, routeSearch, navigate, setTools }) {
   function changeSearch(value) {
     setSearch(value);
     setFrequent(false);
-    if (view !== 'catalogue') navigate('catalogue');
+    if (view !== 'catalogue') {
+      focusSearchOnCatalogue.current = true;
+      navigate('catalogue');
+    }
   }
 
   function commitSearch(value) {
@@ -516,7 +526,7 @@ export default function Buyer({ view, routeSearch, navigate, setTools }) {
       {profileError && <div className="notice-bar"><Alert>{profileError}</Alert><button type="button" className="button secondary small" onClick={loadBuyer}>Retry account</button></div>}
       {!dialog && error && <div className="notice-bar"><Alert>{error}</Alert><button type="button" className="icon-button" onClick={() => setError('')} aria-label="Dismiss error"><X size={17} /></button></div>}
       {notice && <div className="notice-bar"><Alert tone="good">{notice}</Alert><button type="button" className="icon-button" onClick={() => setNotice('')} aria-label="Dismiss notice"><X size={17} /></button></div>}
-      {view === 'catalogue' && <Catalogue {...catalogueData} categories={categories} page={page}
+      {view === 'catalogue' && <Catalogue {...catalogueData} categories={categories} page={page} searchBox={searchBox}
         categoryMatches={currentResults ? catalogue.categoryMatches || [] : []} brands={currentResults ? catalogue.brands || [] : []}
         brand={brand} setBrand={value => { setBrand(value); setPage(1); }}
         inStock={inStock} setInStock={value => { setInStock(value); setPage(1); }} clearFilters={clearFilters}

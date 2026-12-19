@@ -97,6 +97,8 @@ test('catalogue search, sorting and case entry preserve a 5,244-product draft', 
     const response = await request.get('/api/products?category=Rice%20%26%20Grains&sort=price-asc&limit=2');
     const { products } = await response.json();
     expect(products[0].price).toBeLessThanOrEqual(products[1].price);
+    await page.getByRole('button', { name: 'Grid view' }).click();
+    await expect(page.locator('.product-grid')).not.toHaveClass(/rows/);
     await page.getByRole('button', { name: 'List view' }).click();
     await expect(page.locator('.product-grid')).toHaveClass(/rows/);
   } finally {
@@ -296,7 +298,8 @@ test('buyer checkout, short pick and Australian mixed-GST invoice share one orde
   await expect(ledger).toContainText('$163.25');
 
   await page.getByRole('button', { name: 'Switch to buyer' }).click();
-  await page.getByRole('link', { name: 'Invoices', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Wholesale order', exact: true })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Buyer navigation' }).getByRole('link', { name: 'Invoices', exact: true }).click();
   const buyerInvoice = page.locator('.record').filter({ has: page.getByRole('heading', { name: invoice.number }) });
   await expect(buyerInvoice.getByRole('link', { name: 'Download PDF' })).toBeVisible();
   await expect(buyerInvoice).toContainText('Part paid');
@@ -318,7 +321,7 @@ test('buyer checkout, short pick and Australian mixed-GST invoice share one orde
 test('phone and tablet stay within viewport and drawers retain keyboard focus', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Stock up with ease.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Wholesale order', exact: true })).toBeVisible();
   const openNav = page.getByRole('button', { name: 'Open navigation' });
   await openNav.focus();
   await openNav.press('Enter');
