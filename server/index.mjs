@@ -223,7 +223,10 @@ export function createWholesaleServer({
         if (method === 'POST' && resource === 'quick-order' && id === 'preview' && !action) {
           return sendJson(res, 200, service.previewQuickOrder(customer, await requestBody(req)));
         }
-        if (method === 'GET' && resource === 'buyer' && !id) return sendJson(res, 200, service.buyer(customer));
+        if (method === 'GET' && resource === 'buyer' && !id) {
+          const profile = service.buyer(customer);
+          return sendJson(res, 200, { ...profile, whatsappNumber: process.env.KINMEL_WHATSAPP_NUMBER?.trim() || '' });
+        }
         if (method === 'GET' && resource === 'draft' && !id) return sendJson(res, 200, { draft: service.draft(customer) });
         if (method === 'PUT' && resource === 'draft' && !id) return sendJson(res, 200, service.saveDraft(customer, (await requestBody(req)).lines));
         if (method === 'POST' && resource === 'quote' && !id) return sendJson(res, 200, service.quote(customer, (await requestBody(req)).lines));

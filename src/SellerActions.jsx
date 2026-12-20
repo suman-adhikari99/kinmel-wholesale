@@ -1,16 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ImagePlus, Mail, MessageCircle, Phone, Plus } from 'lucide-react'
 import { Dialog } from './buyer-components.jsx'
+import { whatsappDraft } from './whatsapp.js'
 
 const errors = message => message && <p className="seller-action-error" role="alert">{message}</p>
-
-function whatsappNumber(phone) {
-  const digits = phone?.replace(/\D/g, '') ?? ''
-  if (/^0[23478]\d{8}$/.test(digits)) return '61' + digits.slice(1)
-  const international = digits.startsWith('00') ? digits.slice(2) : digits
-  return (phone?.trim().startsWith('+') || digits.startsWith('00') || /^61[23478]\d{8}$/.test(digits))
-    && /^[1-9]\d{7,14}$/.test(international) ? international : ''
-}
 
 export const readyForPickup = order => order.status === 'invoiced' && Boolean(order.fulfilledAt) && !order.collectedAt
 
@@ -29,10 +22,9 @@ export function contactLinks(order, reason = readyForPickup(order) ? 'ready' : '
     shortage: `Hi ${name},\n\nWe need to discuss availability of an item in pickup order ${order.number}. Please contact us before coming to collect.\n\nKinmel Bazaar Wholesale`
   }
   const body = reason === 'ready' ? pickupMessage(order, name) : message[reason]
-  const number = whatsappNumber(phone)
   return {
     message: body, call: phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : '',
-    whatsapp: number ? `https://wa.me/${number}?text=${encodeURIComponent(body)}` : '',
+    whatsapp: whatsappDraft(phone, body),
     email: email ? `mailto:${encodeURIComponent(email).replace('%40', '@')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` : ''
   }
 }

@@ -249,6 +249,12 @@ test('buyer checkout, short pick and Australian mixed-GST invoice share one orde
   expect(result.status()).toBe(201);
   const { order } = await result.json();
   await expect(page.getByRole('dialog', { name: 'Order submitted' })).toContainText(order.number);
+  const share = page.getByRole('link', { name: 'Share order on WhatsApp' });
+  const whatsapp = new URL(await share.getAttribute('href'));
+  expect(whatsapp.origin).toBe('https://wa.me');
+  expect(whatsapp.pathname).toBe('/61491570006');
+  expect(whatsapp.searchParams.get('text')).toContain(`pickup order ${order.number} for 4 cases`);
+  expect(whatsapp.searchParams.get('text')).toContain(reference);
   await page.getByRole('button', { name: 'View order history' }).click();
   await expect(page.getByRole('heading', { name: order.number })).toBeVisible();
   const tracking = page.getByRole('region', { name: `Pickup status for ${order.number}` });

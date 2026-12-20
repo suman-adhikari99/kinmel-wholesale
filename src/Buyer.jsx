@@ -555,7 +555,7 @@ export default function Buyer({ view, routeSearch, navigate, setTools }) {
     </button>
     {dialog?.type === 'exceptions' && <Exceptions dialog={dialog} count={count} onClose={closeDialog} onApply={() => applyDraftLines(dialog.lines)} />}
     {dialog?.type === 'checkout' && <Checkout quote={dialog.quote} terms={buyer?.customer?.terms} onClose={closeDialog} onSubmit={submitOrder} busy={busy} error={error} reference={reference} setReference={setReference} />}
-    {dialog?.type === 'success' && <Success order={dialog.order} onClose={closeDialog} onHistory={() => {
+    {dialog?.type === 'success' && <Success order={dialog.order} whatsappNumber={buyer?.whatsappNumber} onClose={closeDialog} onHistory={() => {
       closeDialog(); navigate(`history?id=${dialog.order.id}`);
     }} />}
     {dialog?.type === 'paste' && <QuickOrder onClose={closeDialog} getDraft={() => currentLines.current} onApply={(next, added) => {

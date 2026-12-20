@@ -21,6 +21,7 @@ export default defineConfig({
   webServer: {
     command: 'npm run build && APP_DIST=dist DB_PATH=:memory: PORT=4180 node server/index.mjs',
     cwd,
+    env: { KINMEL_WHATSAPP_NUMBER: '+61491570006' },
     url: 'http://127.0.0.1:4180/api/health',
     timeout: 45_000,
     reuseExistingServer: false

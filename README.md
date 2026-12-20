@@ -29,6 +29,8 @@ An [example mixed-GST tax invoice](output/pdf/kinmel-sample-invoice.pdf) is avai
 
 ## New pickup alerts
 
+Set `KINMEL_WHATSAPP_NUMBER` on the Node backend (Render for the hosted demo) to Kinmel’s public WhatsApp number in international format. Once an order is saved, buyers can use **Share order on WhatsApp** to open a draft with the order reference and case count. They press **Send** in WhatsApp. [WhatsApp click-to-chat guide](https://faq.whatsapp.com/5913398998672934/)
+
 In [Seller → Orders](http://127.0.0.1:4173/#/seller/orders), open **Order alerts**, choose **Enable on this device** and allow notifications. Use **Send test alert** to check the device before relying on it. Each submitted order queues an alert for every enabled device. Tapping it opens that pickup directly. To stop alerts, turn them off from the same dialog.
 
 Use the localhost preview on this Mac. To use alerts on a warehouse phone, serve the app over HTTPS with seller sign-in. On iPhone and iPad, add the site to the Home Screen, then open it from there before enabling alerts. Keep the SQLite database across restarts so the instance keeps its push keys and device subscriptions. Set `PUSH_SUBJECT` to a real operations contact such as a `mailto:` address for deployment. [Apple’s Web Push setup](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/)
