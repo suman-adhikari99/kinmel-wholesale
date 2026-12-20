@@ -51,7 +51,9 @@ export function Cart({ lines, quote, currentQuote, estimateStatus, quantities, k
       </dl>
       {estimateStatus && <p className="cart-estimate-status" role="status">{estimateStatus}</p>}
       <button type="button" className="button primary cart-review" onClick={onReview} disabled={!lines.length || busy}>Review order <ChevronRight size={18} /></button>
-      {whatsapp && <a className="button secondary cart-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /> Send order on WhatsApp</a>}
+      {whatsapp && !busy ?
+        <a className="button secondary cart-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /> Send order on WhatsApp</a> :
+        <button type="button" className="button secondary cart-whatsapp" disabled><MessageCircle size={16} /> Send order on WhatsApp</button>}
       <button type="button" className="button plain cart-save" onClick={onSaveList} disabled={!lines.length || busy}><Bookmark size={16} /> Save as list</button>
       <div className="pickup-note"><MapPin size={17} strokeWidth={1.8} /><div><strong>Warehouse pickup</strong><span>Check order history for updates.</span></div></div>
     </div>

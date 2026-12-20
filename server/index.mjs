@@ -11,6 +11,7 @@ import { accountingPeriod, accountingReport, operationsOverview } from './admin.
 import { inventoryDetail, inventoryList } from './inventory.mjs';
 
 const defaultDb = fileURLToPath(new URL('../.data/mandi-demo.sqlite', import.meta.url));
+const defaultWhatsappNumber = '+61411162827';
 const mime = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.webmanifest': 'application/manifest+json', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png',
@@ -225,7 +226,7 @@ export function createWholesaleServer({
         }
         if (method === 'GET' && resource === 'buyer' && !id) {
           const profile = service.buyer(customer);
-          return sendJson(res, 200, { ...profile, whatsappNumber: process.env.KINMEL_WHATSAPP_NUMBER?.trim() || '' });
+          return sendJson(res, 200, { ...profile, whatsappNumber: process.env.KINMEL_WHATSAPP_NUMBER?.trim() || defaultWhatsappNumber });
         }
         if (method === 'GET' && resource === 'draft' && !id) return sendJson(res, 200, { draft: service.draft(customer) });
         if (method === 'PUT' && resource === 'draft' && !id) return sendJson(res, 200, service.saveDraft(customer, (await requestBody(req)).lines));

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, ClipboardPaste, Grid2X2, History, LayoutList, MapPin, MessageCircle, Search, ShoppingBag, X
+  ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, ClipboardPaste, Grid2X2, History, LayoutList, MapPin, Search, ShoppingBag, X
 } from 'lucide-react';
 import { api, maxDraftProducts, money, signature } from './buyer-api.js';
 import { Alert, Dialog, EmptyState, ProductCard, SearchBox, SortSelect } from './buyer-components.jsx';
@@ -151,9 +151,23 @@ export default function Buyer({ view, routeSearch, navigate, setTools }) {
   const count = lines.reduce((total, line) => total + line.qty, 0);
   const whatsappOrderLink = useMemo(() => {
     if (!buyer?.whatsappNumber || !lines.length) return '';
-    const rows = lines.map((line, index) => `${index + 1}. ${line.name || known[line.productId]?.name || line.productId} — ${line.qty} cases${line.pack || known[line.productId]?.pack ? ` (${line.pack || known[line.productId]?.pack})` : ''}`).join('\n');
-    return whatsappDraft(buyer.whatsappNumber, `Hi Yak Valley,\n\nPlease prepare this warehouse pickup order:\n\n${rows}\n\nTotal cases: ${count}\n\nPlease confirm availability and pricing. Thank you!`);
-  }, [buyer?.whatsappNumber, lines, known, count]);
+    const quotedProducts = new Map(quote?.lines.map(line => [line.productId, line]));
+    const products = lines.map(({ productId }) => quotedProducts.get(productId) || known[productId]);
+    if (products.some(product => !product)) return '';
+    const rows = products.map(({ brand, name, pack, sku }, index) => {
+      const { qty } = lines[index];
+      const cases = qty === 1 ? 'case' : 'cases';
+      return `${index + 1}. ${brand} ${name} — ${qty} ${cases}\n   ${sku} · ${pack}`;
+    });
+    const message = [
+      'Hi Yak Valley,',
+      'Please prepare this warehouse pickup order:',
+      rows.join('\n\n'),
+      `Total cases: ${count}`,
+      'Please confirm availability and pricing. Thank you!'
+    ].join('\n\n');
+    return whatsappDraft(buyer.whatsappNumber, message);
+  }, [buyer?.whatsappNumber, lines, quote, known, count]);
   const cartModal = compact && cartOpen;
   const requestKey = new URLSearchParams({ q: query, category, brand, inStock, page, limit, sort }).toString();
   const currentResults = catalogue.requestKey === requestKey && query === search.trim();

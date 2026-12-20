@@ -238,6 +238,14 @@ test('buyer checkout, short pick and Australian mixed-GST invoice share one orde
   await page.goto('/');
   await expect(currentOrder(page)).toContainText('Mango Fruit Drink');
   await expect(currentOrder(page)).toContainText('$5.50');
+  const draftShare = currentOrder(page).getByRole('link', { name: 'Send order on WhatsApp' });
+  const draftLink = new URL(await draftShare.getAttribute('href'));
+  expect(draftLink.origin).toBe('https://wa.me');
+  expect(draftLink.pathname).toBe('/61491570006');
+  const draftMessage = draftLink.searchParams.get('text');
+  expect(draftMessage).toContain('1. Tilda Pure Basmati Rice — 2 cases\n   TIL-BAS-5 · 4 × 5 kg');
+  expect(draftMessage).toContain('2. Frooti Mango Fruit Drink — 2 cases\n   FRO-MAN-250 · 24 × 250 mL');
+  expect(draftMessage).toContain('Total cases: 4');
   await currentOrder(page).getByRole('button', { name: 'Review order' }).click();
   const review = page.getByRole('dialog', { name: 'Review your order' });
   await expect(review).toContainText('$213.50');

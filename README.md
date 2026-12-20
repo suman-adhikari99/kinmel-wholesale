@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open [the buyer catalogue](http://127.0.0.1:4173/). The API listens on port 4174. To run the compiled app and API together on port 4173, stop the dev process and run `npm run build` followed by `npm start`. The sample account and seller view are preconfigured. The role switch in the sidebar is available from the navigation menu on a phone.
+Open [the buyer catalogue](http://127.0.0.1:4173/) in your browser. The app needs the server running to load catalogue and order data. The API listens on port 4174. To run the compiled app and API together on port 4173, stop the dev process and run `npm run build` followed by `npm start`. The sample account and seller view are preconfigured. The role switch in the sidebar is available from the navigation menu on a phone.
 
 The database defaults to `.data/mandi-demo.sqlite`. To start with a separate, freshly seeded state, use `DB_PATH=.data/another-demo.sqlite npm run dev`. Normal restarts preserve written records.
 
@@ -29,7 +29,7 @@ An [example mixed-GST tax invoice](output/pdf/kinmel-sample-invoice.pdf) is avai
 
 ## New pickup alerts
 
-Set `KINMEL_WHATSAPP_NUMBER=+61411162827` on the Node backend (Render for the hosted demo). Once an order is saved, buyers can use **Share order on WhatsApp** to open a draft addressed to Yak Valley with the order reference and case count. They press **Send** in WhatsApp. [WhatsApp click-to-chat guide](https://faq.whatsapp.com/5913398998672934/)
+The buyer contact defaults to Yak Valley’s WhatsApp number, `+61411162827`. To change it, set `KINMEL_WHATSAPP_NUMBER` on the Node backend. In **Current order**, **Send order on WhatsApp** opens a draft with the selected products, case quantities, SKUs and pack sizes. The buyer reviews it and presses **Send** in WhatsApp. [WhatsApp click-to-chat guide](https://faq.whatsapp.com/5913398998672934/)
 
 In [Seller → Orders](http://127.0.0.1:4173/#/seller/orders), open **Order alerts**, choose **Enable on this device** and allow notifications. Use **Send test alert** to check the device before relying on it. Each submitted order queues an alert for every enabled device. Tapping it opens that pickup directly. To stop alerts, turn them off from the same dialog.
 
