@@ -29,7 +29,7 @@ An [example mixed-GST tax invoice](output/pdf/kinmel-sample-invoice.pdf) is avai
 
 ## New pickup alerts
 
-Set `KINMEL_WHATSAPP_NUMBER` on the Node backend (Render for the hosted demo) to Kinmel’s public WhatsApp number in international format. Once an order is saved, buyers can use **Share order on WhatsApp** to open a draft with the order reference and case count. They press **Send** in WhatsApp. [WhatsApp click-to-chat guide](https://faq.whatsapp.com/5913398998672934/)
+Set `KINMEL_WHATSAPP_NUMBER=+61411162827` on the Node backend (Render for the hosted demo). Once an order is saved, buyers can use **Share order on WhatsApp** to open a draft addressed to Yak Valley with the order reference and case count. They press **Send** in WhatsApp. [WhatsApp click-to-chat guide](https://faq.whatsapp.com/5913398998672934/)
 
 In [Seller → Orders](http://127.0.0.1:4173/#/seller/orders), open **Order alerts**, choose **Enable on this device** and allow notifications. Use **Send test alert** to check the device before relying on it. Each submitted order queues an alert for every enabled device. Tapping it opens that pickup directly. To stop alerts, turn them off from the same dialog.
 
