@@ -7,13 +7,13 @@ import Buyer from './Buyer.jsx';
 import Seller from './Seller.jsx';
 import { useOverlayFocus } from './use-overlay-focus.js';
 
-const brandName = 'Kinmel Bazaar Wholesale';
-const sellerName = 'Kinmel Bazaar Operations';
+const brandName = 'Yak Valley Wholesale';
+const sellerName = 'Yak Valley Operations';
 
 function Brand({ href, className }) {
   return <a className={className} href={href} aria-label={`${brandName} home`}>
     <img src="/kinmel-logo.jpg" width="39" height="39" alt="" />
-    <span>Kinmel <span className="brand-accent">Bazaar</span><small>WHOLESALE</small></span>
+    <span>Yak <span className="brand-accent">Valley</span><small>WHOLESALE</small></span>
   </a>;
 }
 

@@ -240,12 +240,12 @@ export function Checkout({ quote, terms, onClose, onSubmit, busy, error, referen
 
 export function Success({ order, whatsappNumber, onClose, onHistory }) {
   const cases = `${order.unitCount} ${order.unitCount === 1 ? 'case' : 'cases'}`;
-  const message = `Hi Kinmel, I've placed pickup order ${order.number} for ${cases}.${order.reference ? ` PO reference: ${order.reference}.` : ''} Thank you!`;
+  const message = `Hi Yak Valley, I've placed pickup order ${order.number} for ${cases}.${order.reference ? ` PO reference: ${order.reference}.` : ''} Thank you!`;
   const whatsapp = whatsappDraft(whatsappNumber, message);
   return <Dialog heading="Order submitted" onClose={onClose}>
     <div className="success-mark"><Check size={28} /></div>
     <p className="modal-copy">Order <strong>{order.number}</strong> has reached the warehouse. Check order history for its status and tax invoice after supply is confirmed.</p>
-    {whatsapp && <p className="modal-copy">You can also share your order reference with Kinmel in WhatsApp.</p>}
+    {whatsapp && <p className="modal-copy">You can also share your order reference with Yak Valley in WhatsApp.</p>}
     <div className="modal-actions">
       {whatsapp && <a className="button secondary" href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /> Share order on WhatsApp</a>}
       <button className="button primary" type="button" onClick={onHistory}><Clock3 size={16} /> View order history</button>

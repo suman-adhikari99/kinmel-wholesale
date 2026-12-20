@@ -11,15 +11,15 @@ function pickupMessage(order, name) {
   const supplied = order.lines.reduce((sum, line) => sum + (line.suppliedQty ?? 0), 0)
   const shortPick = order.lines.some(line => line.suppliedQty < line.qty)
   const detail = shortPick ? ' Some quantities changed during picking. Your invoice shows the supplied items.' : ''
-  return `Hi ${name},\n\nYour order ${order.number} is ready for warehouse pickup. We have ${supplied} ${supplied === 1 ? 'case' : 'cases'} ready for collection.${detail}\n\nPlease quote ${order.number} when you arrive.\n\nKinmel Bazaar Wholesale`
+  return `Hi ${name},\n\nYour order ${order.number} is ready for warehouse pickup. We have ${supplied} ${supplied === 1 ? 'case' : 'cases'} ready for collection.${detail}\n\nPlease quote ${order.number} when you arrive.\n\nYak Valley Pty Ltd`
 }
 
 export function contactLinks(order, reason = readyForPickup(order) ? 'ready' : 'question') {
   const { name, email, phone } = order.contact
   const subject = reason === 'ready' ? `Ready for pickup · ${order.number}` : `Kinmel Bazaar pickup ${order.number}`
   const message = {
-    question: `Hi ${name},\n\nCould you please contact us about pickup order ${order.number}?\n\nKinmel Bazaar Wholesale`,
-    shortage: `Hi ${name},\n\nWe need to discuss availability of an item in pickup order ${order.number}. Please contact us before coming to collect.\n\nKinmel Bazaar Wholesale`
+    question: `Hi ${name},\n\nCould you please contact us about pickup order ${order.number}?\n\nYak Valley Pty Ltd`,
+    shortage: `Hi ${name},\n\nWe need to discuss availability of an item in pickup order ${order.number}. Please contact us before coming to collect.\n\nYak Valley Pty Ltd`
   }
   const body = reason === 'ready' ? pickupMessage(order, name) : message[reason]
   return {

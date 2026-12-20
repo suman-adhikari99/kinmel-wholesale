@@ -64,8 +64,8 @@ const schema = `
 `;
 
 export const supplier = {
-  name: 'Kinmel Bazaar Wholesale (demo)', abn: '00 000 000 000',
-  address: 'Unit 4, 16 Muir Road, Chullora NSW 2190', email: 'accounts@kinmel.example'
+  name: 'Yak Valley Pty Ltd', abn: '15 696 236 629',
+  address: '4 Wordie Pl, Padstow NSW', email: 'accounts@yakvalley.com.au'
 };
 
 export const demoAccounts = [
