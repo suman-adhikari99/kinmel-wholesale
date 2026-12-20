@@ -9,7 +9,7 @@ import { whatsappDraft } from './whatsapp.js';
 
 const pictureKeys = ['tilda', 'everest', 'wai-wai', 'trs', 'aashirvaad', 'maggi', 'pickle', 'mustard-oil', 'masoor'];
 
-export function Cart({ lines, quote, currentQuote, estimateStatus, quantities, known, setQuantity, count, status, onClose, open, onReview, onSaveList, cartRef, error, busy }) {
+export function Cart({ lines, quote, currentQuote, estimateStatus, quantities, known, setQuantity, count, status, onClose, open, onReview, onSaveList, cartRef, error, busy, whatsapp }) {
   const byId = Object.fromEntries((quote?.lines || []).map(line => [line.productId, line]));
   return <div ref={cartRef} className={`cart-panel ${open ? 'open' : ''}`} aria-label="Current order"
     role={open ? 'dialog' : 'complementary'} aria-modal={open || undefined}>
@@ -51,6 +51,7 @@ export function Cart({ lines, quote, currentQuote, estimateStatus, quantities, k
       </dl>
       {estimateStatus && <p className="cart-estimate-status" role="status">{estimateStatus}</p>}
       <button type="button" className="button primary cart-review" onClick={onReview} disabled={!lines.length || busy}>Review order <ChevronRight size={18} /></button>
+      {whatsapp && <a className="button secondary cart-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /> Send order on WhatsApp</a>}
       <button type="button" className="button plain cart-save" onClick={onSaveList} disabled={!lines.length || busy}><Bookmark size={16} /> Save as list</button>
       <div className="pickup-note"><MapPin size={17} strokeWidth={1.8} /><div><strong>Warehouse pickup</strong><span>Check order history for updates.</span></div></div>
     </div>

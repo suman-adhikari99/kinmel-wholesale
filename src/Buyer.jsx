@@ -1,12 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, ClipboardPaste, Grid2X2, History, LayoutList, MapPin, Search, ShoppingBag, X
+  ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, ClipboardPaste, Grid2X2, History, LayoutList, MapPin, MessageCircle, Search, ShoppingBag, X
 } from 'lucide-react';
 import { api, maxDraftProducts, money, signature } from './buyer-api.js';
 import { Alert, Dialog, EmptyState, ProductCard, SearchBox, SortSelect } from './buyer-components.jsx';
 import { Cart, Checkout, Exceptions, Invoices, Lists, OrderHistory, Success } from './buyer-views.jsx';
 import { CategoryDirectory, QuickOrder } from './CatalogueTools.jsx';
 import { useOverlayFocus } from './use-overlay-focus.js';
+import { whatsappDraft } from './whatsapp.js';
 
 const initialCategories = ['Rice & Grains', 'Lentils & Pulses', 'Spices & Masala', 'Flour & Atta', 'Noodles & Snacks', 'Oils & Ghee'];
 const draftKey = 'mandi.pendingDraft.himalayan';
@@ -148,6 +149,11 @@ export default function Buyer({ view, routeSearch, navigate, setTools }) {
   const currentQuote = quote && signature(quote.lines) === currentSignature ? quote : null;
   const estimateStatus = !lines.length || currentQuote ? '' : quoteFailure === lines ? 'Estimate unavailable' : 'Updating estimate…';
   const count = lines.reduce((total, line) => total + line.qty, 0);
+  const whatsappOrderLink = useMemo(() => {
+    if (!buyer?.whatsappNumber || !lines.length) return '';
+    const rows = lines.map((line, index) => `${index + 1}. ${line.name || known[line.productId]?.name || line.productId} — ${line.qty} cases${line.pack || known[line.productId]?.pack ? ` (${line.pack || known[line.productId]?.pack})` : ''}`).join('\n');
+    return whatsappDraft(buyer.whatsappNumber, `Hi Yak Valley,\n\nPlease prepare this warehouse pickup order:\n\n${rows}\n\nTotal cases: ${count}\n\nPlease confirm availability and pricing. Thank you!`);
+  }, [buyer?.whatsappNumber, lines, known, count]);
   const cartModal = compact && cartOpen;
   const requestKey = new URLSearchParams({ q: query, category, brand, inStock, page, limit, sort }).toString();
   const currentResults = catalogue.requestKey === requestKey && query === search.trim();
@@ -549,7 +555,7 @@ export default function Buyer({ view, routeSearch, navigate, setTools }) {
     </div>
     {cartModal && <button type="button" tabIndex="-1" className="cart-backdrop" aria-label="Dismiss current order" onClick={closeCart} />}
     <Cart lines={lines} quote={quote} currentQuote={currentQuote} estimateStatus={estimateStatus} quantities={quantities} known={known} setQuantity={setQuantity} count={count} busy={busy}
-      status={status} onClose={closeCart} open={cartModal} cartRef={cartRef} error={error} onReview={prepareCheckout} onSaveList={openSaveList} />
+      status={status} onClose={closeCart} open={cartModal} cartRef={cartRef} error={error} onReview={prepareCheckout} onSaveList={openSaveList} whatsapp={whatsappOrderLink} />
     <button type="button" className="mobile-order-bar" onClick={() => setCartOpen(true)}>
       <span><ShoppingBag size={19} /> Current order <strong>{count}</strong></span><span>{estimateStatus ? '—' : money(currentQuote?.total)} <ChevronRight size={18} /></span>
     </button>
